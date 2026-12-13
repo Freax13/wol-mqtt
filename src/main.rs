@@ -38,7 +38,8 @@ async fn main() -> Result<()> {
         let password = tokio::fs::read(password_file)
             .await
             .context("failed to read password file")?;
-        Some(Bytes::from(password))
+        let password = password.trim_ascii();
+        Some(Bytes::copy_from_slice(password))
     } else {
         None
     };
